@@ -7,7 +7,8 @@
   "scripts": {
     "build": "anchor build",
     "test": "ts-mocha -p ./tsconfig.json -t 120000 tests/**/*.ts",
-    "e2e:devnet": "ts-node scripts/e2e-devnet.ts"
+    "e2e:devnet": "ts-node scripts/e2e-devnet.ts",
+    "demo:x402": "ts-node scripts/x402-demo.ts"
   },
   "dependencies": {
     "@coral-xyz/anchor": "0.32.1",

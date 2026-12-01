@@ -1,0 +1,40 @@
+{
+  "cluster": "devnet",
+  "program_id": "4KuGnJ9eyRWXKGXaUwSzxUrc5YGvWAnMiDEqeAmdULL8",
+  "mint": "2szZcykSjk4YbRf14jzPGktMLRC91GUyMX5DEmRUwPhn",
+  "price": "250000",
+  "buyer": "DiuuxHaMcezcWLUkmnTYUQPwi7tV46aZWHCZabTy9Rhg",
+  "seller": "6o4XPnJm4nj8NAbmSXvtzGETSj3TBJJKcSLFtL2bHDQi",
+  "test_verifier": "fujVwpkaYbyH5YC94aKhDSxRxiVmkFKMG46oqUnFgiu",
+  "ran_at": "2026-12-01T05:12:23.943Z",
+  "results": [
+    {
+      "run": "good-delivery",
+      "resource": "http://127.0.0.1:4021/api/report",
+      "escrow": "3Ge3zMLJigM56SV5VFtMrq5StFcffUdzzBscCHsg2iRq",
+      "response_status": 200,
+      "outcome": "paid_as_agreed",
+      "refund_amount": "0",
+      "escrow_status": 1,
+      "seller_delta": "250000",
+      "buyer_net_delta": "-250000",
+      "evidence_hash": "a911d8bc54836cde8a9ed992485592f9a15633b180c51c327e1a3bf9b6c20f2a",
+      "create_tx": "3svTbgJZLRQTt3chZscFmwprdJcdgNpnEBqSATRXJGDJ7Bt7cdLiU7rYh3auBB7SQ6oamZxYugui7zmBQmKmgKkg",
+      "settle_tx": "25XmRZqcCoL8jxzgeaVVsSQp4Uzt3HKLHgLp4ah1wbc9SUh7rhu9AkKa1ErnizQJJATGB3K5Fd6a49JeMRMqcbnW"
+    },
+    {
+      "run": "empty-delivery",
+      "resource": "http://127.0.0.1:4021/api/report-flaky",
+      "escrow": "3NYfw7Rn63HguwRk6AazfgsJPRTUCya8bY7nUNwoT9JP",
+      "response_status": 200,
+      "outcome": "refund",
+      "refund_amount": "250000",
+      "escrow_status": 2,
+      "seller_delta": "0",
+      "buyer_net_delta": "0",
+      "evidence_hash": "ddb7250897d121e473807d5997f586a804a7eb954e0ede2dca2ba8a6fe708d25",
+      "create_tx": "3mWJLfV8gjENGHhDxmH8Bwg5gpTXMpKLGUvPExFy1R8E6P4huC2t4G1N6XjiVNYiQqFjWqfyvy1JHeZHMTZpjihv",
+      "settle_tx": "NUx9tnyzZPFQynBKSgh1i4RcNF8z5fZJaZJjWNkkXTQtt52wv4pkHVcj4HFHku7TGk6UiSh7eped6ayVF4kPAdM"
+    }
+  ]
+}

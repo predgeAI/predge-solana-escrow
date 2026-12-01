@@ -16,9 +16,10 @@ This is the Solana side of the Predge refund layer for x402 payments: the terms 
 
 - The verifier key in the devnet run below is a test key, not a production Predge key.
 - The run uses a test mint (tUSDC, 6 decimals) because Circle's devnet USDC faucet is browser-only; the program works with any classic SPL Token mint, including devnet USDC `4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU`. Token-2022 mints are not supported yet.
-- Not yet wired: an x402 facilitator that opens the escrow straight from an x402 Solana payment. The escrow takes the x402 payment requirements' hash as `terms_hash`, so that integration only has to call `create_escrow`.
+- The x402 side is a custom scheme (`predge-escrow`, below), run with our own seller, buyer agent and verifier; it is not yet in a public x402 facilitator or SDK.
+- The delivery check in the demo is a deterministic schema check. Production Predge verdicts come from its evidence checks and are signed with a published key.
 
-## Devnet
+## Devnet: escrow program
 
 | | |
 |---|---|
@@ -37,6 +38,82 @@ End-to-end run on 2026-12-01 (`npm run e2e:devnet`), test mint tUSDC [ETq7jp…]
 Final balances: seller 1.60 tUSDC, buyer 8.40 tUSDC (of 10.00).
 
 Full output of that run: [`deployments/devnet-e2e.json`](deployments/devnet-e2e.json).
+
+## x402 on Solana: the `predge-escrow` scheme
+
+A seller's API answers `402 Payment Required` with a standard x402 v1 body, offering the scheme `predge-escrow` instead of `exact`. The buyer's agent pays into a Predge escrow rather than straight to the seller; Predge checks what was delivered and the escrow settles on its verdict.
+
+```
+buyer agent            seller API                 Solana devnet               Predge verifier
+    | GET /api/report     |                           |                            |
+    |-------------------->|                           |                            |
+    |  402 accepts[predge-escrow: price, payTo,       |                            |
+    |      asset, verifier, terms hash, fields]       |                            |
+    |<--------------------|                           |                            |
+    | create_escrow(seller=payTo, amount=price, terms_hash, verifier, deadline)    |
+    |------------------------------------------------>|                            |
+    | GET + X-PAYMENT {escrow, createTx}              |                            |
+    |-------------------->| load escrow: open, funded,|                            |
+    |                     | right seller/mint/verifier/terms, deadline ok          |
+    |  200 + body + X-PAYMENT-RESPONSE                |                            |
+    |<--------------------|                           |                            |
+    | response + terms -------------------------------------------------------->   |
+    |                     |                           |  check delivery, sign      |
+    |  signed verdict + predge-attest-v1 record  <----------------------------------|
+    | [Ed25519SigVerify, settle] --------------------->| pay seller / refund buyer |
+```
+
+`accepts[0]` (abridged):
+
+```json
+{
+  "scheme": "predge-escrow",
+  "network": "solana-devnet",
+  "maxAmountRequired": "250000",
+  "asset": "<SPL mint>",
+  "payTo": "<seller wallet, becomes the escrow's seller>",
+  "resource": "http://127.0.0.1:4021/api/report",
+  "mimeType": "application/json",
+  "maxTimeoutSeconds": 60,
+  "extra": {
+    "escrowProgram": "4KuGnJ9eyRWXKGXaUwSzxUrc5YGvWAnMiDEqeAmdULL8",
+    "verifier": "<Predge ed25519 key>",
+    "deadlineSeconds": 900,
+    "requiredFields": ["title", "summary", "sources"],
+    "termsHash": "<hex sha256 of canonical JSON of the terms>"
+  }
+}
+```
+
+- **Terms hash**: sha256 of the canonical JSON (sorted keys) of scheme, network, asset, payTo, price, resource, mimeType, escrow program, verifier, deadline and required fields. The buyer recomputes it before paying and stores it in the escrow; the seller and the verifier both check it against the escrow on chain, so nobody can change the deal afterwards.
+- **X-PAYMENT** (base64 JSON): `{"x402Version":1,"scheme":"predge-escrow","network":"solana-devnet","payload":{"escrow":"<escrow address>","createTx":"<signature>"}}`. The seller serves only if the escrow is open, holds at least the price, names this seller, mint, verifier and terms hash, and has at least 2 minutes left; each escrow buys one response.
+- **Buyer policy**: the agent refuses to pay above its price limit, into an unknown escrow program, or under a verifier it does not trust.
+- **Verifier check** in this demo: HTTP 200, a non-empty JSON object, every required field present and non-empty. Pass = paid as agreed, fail = full refund. The verifier writes a `predge-attest-v1` style record (payload, canonical JSON, content hash, ed25519 signature); its content hash is the `evidence_hash` in the on-chain verdict. Records from the demo: [`deployments/x402-records/`](deployments/x402-records/).
+
+Code: [`x402/seller-server.ts`](x402/seller-server.ts), [`x402/buyer-agent.ts`](x402/buyer-agent.ts), [`x402/verifier.ts`](x402/verifier.ts), [`scripts/x402-demo.ts`](scripts/x402-demo.ts).
+
+### Devnet demo
+
+Run on 2026-12-01, price 0.25 tUSDC, seller `6o4XPnJm4nj8NAbmSXvtzGETSj3TBJJKcSLFtL2bHDQi`, test verifier `fujVwpkaYbyH5YC94aKhDSxRxiVmkFKMG46oqUnFgiu`:
+
+| run | escrow | verdict | result | escrow funded (x402 payment) | settled |
+|---|---|---|---|---|---|
+| good delivery (`/api/report`) | [3Ge3zM…](https://explorer.solana.com/address/3Ge3zMLJigM56SV5VFtMrq5StFcffUdzzBscCHsg2iRq?cluster=devnet) | paid_as_agreed | seller paid 0.25 | [3svTbgJZ…](https://explorer.solana.com/tx/3svTbgJZLRQTt3chZscFmwprdJcdgNpnEBqSATRXJGDJ7Bt7cdLiU7rYh3auBB7SQ6oamZxYugui7zmBQmKmgKkg?cluster=devnet) | [25XmRZqc…](https://explorer.solana.com/tx/25XmRZqcCoL8jxzgeaVVsSQp4Uzt3HKLHgLp4ah1wbc9SUh7rhu9AkKa1ErnizQJJATGB3K5Fd6a49JeMRMqcbnW?cluster=devnet) |
+| empty delivery (`/api/report-flaky` returns `{}`) | [3NYfw7…](https://explorer.solana.com/address/3NYfw7Rn63HguwRk6AazfgsJPRTUCya8bY7nUNwoT9JP?cluster=devnet) | refund | buyer refunded 0.25 | [3mWJLfV8…](https://explorer.solana.com/tx/3mWJLfV8gjENGHhDxmH8Bwg5gpTXMpKLGUvPExFy1R8E6P4huC2t4G1N6XjiVNYiQqFjWqfyvy1JHeZHMTZpjihv?cluster=devnet) | [NUx9tnyz…](https://explorer.solana.com/tx/NUx9tnyzZPFQynBKSgh1i4RcNF8z5fZJaZJjWNkkXTQtt52wv4pkHVcj4HFHku7TGk6UiSh7eped6ayVF4kPAdM?cluster=devnet) |
+
+Full output: [`deployments/devnet-x402-demo.json`](deployments/devnet-x402-demo.json).
+
+### Run the demo in 60 seconds
+
+```sh
+git clone https://github.com/predgeAI/predge-solana-escrow && cd predge-solana-escrow
+npm install
+solana-keygen new -o ~/.config/solana/devnet-demo.json --no-bip39-passphrase   # skip if you have one
+solana airdrop 1 -u devnet -k ~/.config/solana/devnet-demo.json                # ~0.05 SOL is enough
+PAYER=~/.config/solana/devnet-demo.json npm run demo:x402
+```
+
+It uses the deployed devnet program (no build needed), creates a test token, starts the seller API on `127.0.0.1:4021`, and runs both cases: a good delivery pays the seller, an empty one refunds the buyer. Each step prints its explorer link. A test verifier key is created at `~/.config/solana/predge-escrow/test-verifier.json` the first time.
 
 ## Instructions
 
@@ -83,7 +160,7 @@ Requirements: Rust, Solana CLI (Agave) with `cargo-build-sbf`, Anchor CLI 0.32, 
 ```sh
 npm install
 anchor build                 # builds target/deploy/predge_escrow.so (SBPF v3)
-npm test                     # 14 LiteSVM tests against the built program
+npm test                     # 14 LiteSVM program tests + 3 x402 scheme tests
 ```
 
 The tests cover pay, full refund, partial split, timeout (and that late verdicts are refused), replay, verdict for another escrow, wrong key, forged signature, tampered refund amount, refund larger than the escrow, missing signature instruction, redirected payout account, and input checks.

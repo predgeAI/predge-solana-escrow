@@ -1,0 +1,42 @@
+{
+  "version": "predge-attest-v1",
+  "kind": "escrow_verdict",
+  "payload": {
+    "escrow": "3Ge3zMLJigM56SV5VFtMrq5StFcffUdzzBscCHsg2iRq",
+    "network": "solana-devnet",
+    "resource": "http://127.0.0.1:4021/api/report",
+    "terms_hash": "748f84c8f81629da3e2ca4dbdd6bb8ecd26729137b42a0250d146df5bcdee8c0",
+    "response_status": 200,
+    "response_sha256": "9afad6923f178223f0307c627ef62d0033b4aa609bef7cc02a1aab726dbfda94",
+    "checks": [
+      {
+        "name": "http_200",
+        "ok": true
+      },
+      {
+        "name": "json_object",
+        "ok": true
+      },
+      {
+        "name": "field:title",
+        "ok": true
+      },
+      {
+        "name": "field:summary",
+        "ok": true
+      },
+      {
+        "name": "field:sources",
+        "ok": true
+      }
+    ],
+    "outcome": "paid_as_agreed",
+    "amount": "250000",
+    "refund_amount": "0",
+    "checked_at": "2026-12-01T05:12:20.473Z"
+  },
+  "canonical": "{\"amount\":\"250000\",\"checked_at\":\"2026-12-01T05:12:20.473Z\",\"checks\":[{\"name\":\"http_200\",\"ok\":true},{\"name\":\"json_object\",\"ok\":true},{\"name\":\"field:title\",\"ok\":true},{\"name\":\"field:summary\",\"ok\":true},{\"name\":\"field:sources\",\"ok\":true}],\"escrow\":\"3Ge3zMLJigM56SV5VFtMrq5StFcffUdzzBscCHsg2iRq\",\"network\":\"solana-devnet\",\"outcome\":\"paid_as_agreed\",\"refund_amount\":\"0\",\"resource\":\"http://127.0.0.1:4021/api/report\",\"response_sha256\":\"9afad6923f178223f0307c627ef62d0033b4aa609bef7cc02a1aab726dbfda94\",\"response_status\":200,\"terms_hash\":\"748f84c8f81629da3e2ca4dbdd6bb8ecd26729137b42a0250d146df5bcdee8c0\"}",
+  "content_hash": "a911d8bc54836cde8a9ed992485592f9a15633b180c51c327e1a3bf9b6c20f2a",
+  "signature": "03275dc52b0d518aec5e54aeadf279922b7cfcbad6eb6f47359f3a862cff000acb6b2eafc6c4b957969efd6d78257c68c3fa73183988a4e49b318c8ef96a520d",
+  "public_key": "09f7b223026e46842b55ca936bcd5af84d12db1dd8bf53bcd0e1e50b6cd189da"
+}
