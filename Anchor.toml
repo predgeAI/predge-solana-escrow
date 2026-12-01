@@ -1,0 +1,20 @@
+[toolchain]
+anchor_version = "0.32.2"
+package_manager = "npm"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+predge_escrow = "4KuGnJ9eyRWXKGXaUwSzxUrc5YGvWAnMiDEqeAmdULL8"
+
+[programs.devnet]
+predge_escrow = "4KuGnJ9eyRWXKGXaUwSzxUrc5YGvWAnMiDEqeAmdULL8"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/predge-devnet.json"
+
+[scripts]
+test = "npx ts-mocha -p ./tsconfig.json -t 120000 tests/**/*.ts"

@@ -1,0 +1,55 @@
+{
+  "cluster": "devnet",
+  "program_id": "4KuGnJ9eyRWXKGXaUwSzxUrc5YGvWAnMiDEqeAmdULL8",
+  "mint": "ETq7jpynXcp5iqktKXiA1k6xd4EKV341xtGKpWGdYrWe",
+  "buyer": "DiuuxHaMcezcWLUkmnTYUQPwi7tV46aZWHCZabTy9Rhg",
+  "seller": "51pf4L5VMrJVos1mUtq1Z8JoR8wwzZYA13xjWm44n9U6",
+  "test_verifier": "fujVwpkaYbyH5YC94aKhDSxRxiVmkFKMG46oqUnFgiu",
+  "ran_at": "2026-12-01T05:09:11.336Z",
+  "final_balances": {
+    "seller": "1600000",
+    "buyer": "8400000"
+  },
+  "results": [
+    {
+      "scenario": "pay",
+      "escrow": "H5WvRHCNZXr59byeJH8B8Pq6Vah6g4fqxr5QYc59d7BG",
+      "amount": "1000000",
+      "refund_amount": "0",
+      "status": 1,
+      "evidence_hash": "50538d57a07949d93e6e004ee0852097d924e5d6da5859d35884e4b81bd91c6f",
+      "create_tx": "6223GabnzdeU9tzptmuz8egdJwEM7zRea9bThowN7j5EZBvadrHy1K2Gzy9Q43FdxNV1V7sdbgjuychLodrjizBM",
+      "settle_tx": "2XLR7YHzNNUtKrrCzhBs6uX4SqmPLYqq371XtvjGdPabzcSNorTGWi417uEj7mfMFmHL1V7VUNgVHp5fU3DTXs1x"
+    },
+    {
+      "scenario": "split",
+      "escrow": "7MmJx1TpB9NTuKtBoR7z1Z1JKDGMrYk8cTrhHtDppxKx",
+      "amount": "1000000",
+      "refund_amount": "400000",
+      "status": 3,
+      "evidence_hash": "cd46ab66af43c3476b33fa5e85b33f1cb6bf4db4bf50640df49737e2b1d4e4ae",
+      "create_tx": "o3tftQD9cxLa7mzRUEa39pWWASPsWtu6WKhaBuo7g6u3FuM35ktFFcGVKaBSFaaJQpSCcY6iofxRMQmeQZLYHso",
+      "settle_tx": "1VozwHaWpEzzPs4SoyA5bwfbyu51UoCpE2sAn5Aasp6EDufBVCH7gutvjrNjtQYECpoKYjnBmSUjSuqqQHsG1NK"
+    },
+    {
+      "scenario": "refund",
+      "escrow": "3V1GaBc3ge3shwqcjRVEDNRVjMm9EDK8ZGpjX9FD95rj",
+      "amount": "1000000",
+      "refund_amount": "1000000",
+      "status": 2,
+      "evidence_hash": "52112fa05f8aa5499ef190434bebd10f4fe9bd9f3cab25ed0bca43be76b1ce8b",
+      "create_tx": "3ixhd1ky86hsyR3Km2BHr9N5GL8Wn5STbDTR94mgJRc14nd91JJmS2uEFzVLgacPXwz4WXBbihzd25YKKuzLhw74",
+      "settle_tx": "2w6QxbMHRbQu26Dp6HMtRbwL8zSr1Ys5dZs7AhL84aoofAzpmg5vzfGajVRZd5qmYq1AgUHhMcv32tcMN1AnQdsS"
+    },
+    {
+      "scenario": "timeout",
+      "escrow": "9UZAXtSzjBfzf7tciXKeFayyGsWFfzn9WwnaA8oYbjNF",
+      "amount": "500000",
+      "refund_amount": "500000",
+      "status": 4,
+      "evidence_hash": null,
+      "create_tx": "5SxGNAo97xhTPKepTRkz6XZ2Ji6p6fcMDfBm1dmU5nnosA1nvakyMsn2ADfMNpb2LemVLZ6aUA6mD6YNmWRHRD6o",
+      "settle_tx": "ydPB8EKGqqqmDjWQQ97FyGm4SQaNDQ7Vag4BdwE8ECiqQ1ET7BbMNmec3x7xSyhGHLK59NNkBWsH9qer5gMDCsp"
+    }
+  ]
+}

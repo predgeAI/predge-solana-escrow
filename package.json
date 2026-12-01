@@ -1,0 +1,30 @@
+{
+  "name": "predge-solana-escrow",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "SPL-token escrow for AI-agent payments that releases, refunds or splits on a signed Predge verdict",
+  "scripts": {
+    "build": "anchor build",
+    "test": "ts-mocha -p ./tsconfig.json -t 120000 tests/**/*.ts",
+    "e2e:devnet": "ts-node scripts/e2e-devnet.ts"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "0.32.1",
+    "@solana/spl-token": "^0.4.9",
+    "@solana/web3.js": "^1.98.4",
+    "tweetnacl": "^1.0.3"
+  },
+  "devDependencies": {
+    "@types/chai": "^4.3.0",
+    "@types/mocha": "^10.0.0",
+    "@types/node": "^20.0.0",
+    "chai": "^4.3.4",
+    "litesvm": "1.6.2",
+    "@solana/kit": "^8.0.0",
+    "mocha": "^10.0.0",
+    "ts-mocha": "^10.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.0"
+  }
+}
